@@ -37,13 +37,13 @@ end
 function booleanField.getElement(name, value, options)
     local formField = {}
 
-    local minWidth, maxWidth = formFieldUtils.getMinMaxWidth(options)
+    -- No hard minimum width requirement
+    local minWidth, maxWidth = formFieldUtils.getMinMaxWidth(options, 0)
 
     local checkbox = uiElements.checkbox(options.displayName or name, value, fieldChanged(formField)):with({
         minWidth = minWidth,
         maxWidth = maxWidth
     })
-
 
     if options.tooltipText then
         checkbox.interactive = 1
