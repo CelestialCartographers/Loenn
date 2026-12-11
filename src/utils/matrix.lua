@@ -234,6 +234,9 @@ end
 
 
 function matrix.filled(default, width, height)
+    width = math.max(width, 0)
+    height = math.max(height, 0)
+
     local m = dataUtils.newTable(width * height, 3)
 
     if default ~= nil then
