@@ -1040,12 +1040,14 @@ triggers.cameraAdvanceTargetTrigger.attributes.description.lerpStrengthY=The ver
 triggers.cameraOffsetTrigger.placements.name.camera_offset=Camera Offset
 triggers.cameraOffsetTrigger.attributes.description.cameraX=Offsets the player camera on the X axis.
 triggers.cameraOffsetTrigger.attributes.description.cameraY=Offsets the player camera on the Y axis.
+triggers.cameraOffsetTrigger.attributes.description.xOnly=The camera will only lock on the X axis.
+triggers.cameraOffsetTrigger.attributes.description.yOnly=The camera will only lock on the Y axis.
 
 # Camera Target
 triggers.cameraTargetTrigger.placements.name.camera_target=Camera Target
 triggers.cameraTargetTrigger.attributes.description.positionMode=Determines which direction the camera position moves in.
-triggers.cameraTargetTrigger.attributes.description.yOnly=The camera will only lock on the Y axis.
 triggers.cameraTargetTrigger.attributes.description.xOnly=The camera will only lock on the X axis.
+triggers.cameraTargetTrigger.attributes.description.yOnly=The camera will only lock on the Y axis.
 triggers.cameraTargetTrigger.attributes.description.lerpStrength=Determines how fast the camera moves to lock into place upon activation.
 triggers.cameraTargetTrigger.attributes.description.deleteFlag=Session flag to deactivate the trigger, ignored if left empty. Camera will not reset if player is inside the trigger as it deactivates.\nIf the player transitions into the room with the flag set, the trigger can not be reactivated. However, if it was enabled and then disabled in the room, the player can reactivate it.
 
