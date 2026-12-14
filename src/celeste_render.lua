@@ -147,14 +147,31 @@ function celesteRender.processTasks(state, calcTime, maxTasks, backgroundTime, b
     tasks.processTasks(backgroundTime - timeSpent, backgroundTasks - tasksDone, notVisible)
 end
 
+local function clearBatches(target)
+    if target then
+        if utils.typeof(target) == "table" then
+            for _, depthTarget in pairs(target) do
+                if depthTarget.release then
+                    depthTarget:release()
+                end
+            end
+
+        else
+            if target.release then
+                target:release()
+            end
+        end
+    end
+end
+
 function celesteRender.clearBatchingTasks()
     -- Finish processing all tasks before clearing so we can clean up properly
+    local processedTasks = table.shallowcopy(batchingTasks)
+
     tasks.processTasks(math.huge, math.huge, batchingTasks)
 
-    for _, task in ipairs(batchingTasks) do
-        if task.result and task.result.release then
-            task.result:release()
-        end
+    for _, task in ipairs(processedTasks) do
+        clearBatches(task.result)
     end
 
     batchingTasks = {}
@@ -165,20 +182,7 @@ function celesteRender.clearBatchTask(roomName, key)
         local task = roomCache[roomName][key]
         local target = task.result
 
-        if target then
-            if utils.typeof(target) == "table" then
-                for _, depthTarget in pairs(target) do
-                    if depthTarget.release then
-                        depthTarget:release()
-                    end
-                end
-
-            else
-                if target.release then
-                    target:release()
-                end
-            end
-        end
+        clearBatches(target)
 
         task.done = true
         roomCache[roomName][key] = nil
