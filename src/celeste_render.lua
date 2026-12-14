@@ -148,7 +148,15 @@ function celesteRender.processTasks(state, calcTime, maxTasks, backgroundTime, b
 end
 
 function celesteRender.clearBatchingTasks()
-    -- TODO - Check if this should release the ongoing tasks or if Lua GC is good enough
+    -- Finish processing all tasks before clearing so we can clean up properly
+    tasks.processTasks(math.huge, math.huge, batchingTasks)
+
+    for _, task in ipairs(batchingTasks) do
+        if task.result and task.result.release then
+            task.result:release()
+        end
+    end
+
     batchingTasks = {}
 end
 
@@ -886,6 +894,7 @@ function celesteRender.getRoomBatches(room, state)
         end
 
         local orderedBatches = {}
+        local result = {}
 
         for depth, batches in pairs(depthBatches) do
             table.insert(orderedBatches, {depth, batches})
@@ -895,11 +904,14 @@ function celesteRender.getRoomBatches(room, state)
             return lhs[1] > rhs[1]
         end)
 
-        for i, pair in ipairs(orderedBatches) do
-            orderedBatches[i] = pair[2]
+        for _, pair in ipairs(orderedBatches) do
+            for _, batch in ipairs(pair[2]) do
+                table.insert(result, batch)
+            end
         end
 
-        cache.complete = orderedBatches
+        cache.complete = result
+        cache.complete.result = result
     end
 
     return cache.complete
@@ -910,9 +922,7 @@ local function drawRoomFromBatches(room, state, selected)
 
     if orderedBatches then
         for _, batch in ipairs(orderedBatches) do
-            for _, drawable in ipairs(batch) do
-                drawable:draw()
-            end
+            batch:draw()
         end
     end
 end
@@ -936,10 +946,8 @@ local function getRoomCanvas(room, state, selected)
                 local canvas = love.graphics.newCanvas(room.width or 0, room.height or 0)
 
                 canvas:renderTo(function()
-                    for depth, batch in ipairs(orderedBatches) do
-                        for _, drawable in ipairs(batch) do
-                            drawable:draw()
-                        end
+                    for _, batch in ipairs(orderedBatches) do
+                        batch:draw()
                     end
                 end)
 
