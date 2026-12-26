@@ -64,6 +64,10 @@ function taskUtils.processTask(task, time)
     local timeSpent = 0
     local calcTime = time or math.huge
 
+    if not task then
+        return false, false, timeSpent
+    end
+
     while not task.done and coroutine.status(task.coroutine) ~= "dead" do
         local waiting = waitingForResume[task] and waitingForResume[task] > 0
 
