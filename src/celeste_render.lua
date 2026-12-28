@@ -147,8 +147,33 @@ function celesteRender.processTasks(state, calcTime, maxTasks, backgroundTime, b
     tasks.processTasks(backgroundTime - timeSpent, backgroundTasks - tasksDone, notVisible)
 end
 
+local function clearBatches(target)
+    if target then
+        if utils.typeof(target) == "table" then
+            for _, depthTarget in pairs(target) do
+                if depthTarget.release then
+                    depthTarget:release()
+                end
+            end
+
+        else
+            if target.release then
+                target:release()
+            end
+        end
+    end
+end
+
 function celesteRender.clearBatchingTasks()
-    -- TODO - Check if this should release the ongoing tasks or if Lua GC is good enough
+    -- Finish processing all tasks before clearing so we can clean up properly
+    local processedTasks = table.shallowcopy(batchingTasks)
+
+    tasks.processTasks(math.huge, math.huge, batchingTasks)
+
+    for _, task in ipairs(processedTasks) do
+        clearBatches(task.result)
+    end
+
     batchingTasks = {}
 end
 
@@ -157,20 +182,7 @@ function celesteRender.clearBatchTask(roomName, key)
         local task = roomCache[roomName][key]
         local target = task.result
 
-        if target then
-            if utils.typeof(target) == "table" then
-                for _, depthTarget in pairs(target) do
-                    if depthTarget.release then
-                        depthTarget:release()
-                    end
-                end
-
-            else
-                if target.release then
-                    target:release()
-                end
-            end
-        end
+        clearBatches(target)
 
         task.done = true
         roomCache[roomName][key] = nil
@@ -886,6 +898,7 @@ function celesteRender.getRoomBatches(room, state)
         end
 
         local orderedBatches = {}
+        local result = {}
 
         for depth, batches in pairs(depthBatches) do
             table.insert(orderedBatches, {depth, batches})
@@ -895,11 +908,14 @@ function celesteRender.getRoomBatches(room, state)
             return lhs[1] > rhs[1]
         end)
 
-        for i, pair in ipairs(orderedBatches) do
-            orderedBatches[i] = pair[2]
+        for _, pair in ipairs(orderedBatches) do
+            for _, batch in ipairs(pair[2]) do
+                table.insert(result, batch)
+            end
         end
 
-        cache.complete = orderedBatches
+        cache.complete = result
+        cache.complete.result = result
     end
 
     return cache.complete
@@ -910,9 +926,7 @@ local function drawRoomFromBatches(room, state, selected)
 
     if orderedBatches then
         for _, batch in ipairs(orderedBatches) do
-            for _, drawable in ipairs(batch) do
-                drawable:draw()
-            end
+            batch:draw()
         end
     end
 end
@@ -936,10 +950,8 @@ local function getRoomCanvas(room, state, selected)
                 local canvas = love.graphics.newCanvas(room.width or 0, room.height or 0)
 
                 canvas:renderTo(function()
-                    for depth, batch in ipairs(orderedBatches) do
-                        for _, drawable in ipairs(batch) do
-                            drawable:draw()
-                        end
+                    for _, batch in ipairs(orderedBatches) do
+                        batch:draw()
                     end
                 end)
 

@@ -53,8 +53,8 @@ local function updateSideState(side, roomName, filename, eventName)
 
     modHandler.invalidateFilenamesCacheFromPath(filename)
 
-    celesteRender.invalidateRoomCache()
     celesteRender.clearBatchingTasks()
+    celesteRender.invalidateRoomCache()
 
     state.filename = filename
     state.side = side
@@ -517,6 +517,7 @@ function state.clearRoomRenderCache()
     local selectedItem, selectedItemType = state.getSelectedItem()
 
     celesteRender.clearBatchingTasks()
+    celesteRender.invalidateRoomCache()
     celesteRender.forceRedrawVisibleRooms(rooms, state, selectedItem, selectedItemType)
 end
 
