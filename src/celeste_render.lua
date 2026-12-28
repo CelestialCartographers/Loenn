@@ -915,7 +915,6 @@ function celesteRender.getRoomBatches(room, state)
         end
 
         cache.complete = result
-        cache.complete.result = result
     end
 
     return cache.complete
