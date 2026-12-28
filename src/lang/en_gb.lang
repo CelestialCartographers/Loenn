@@ -419,6 +419,7 @@ entities.towerviewer.placements.name.lookout=Lookout
 entities.towerviewer.placements.name.binoculars=Binoculars
 entities.towerviewer.attributes.description.summit=Whether the watchtower should zoom on the final node. Requires nodes to function, otherwise the game will crash.
 entities.towerviewer.attributes.description.onlyY=Whether the watchtower can only move vertically. If the watchtower has nodes, it will still follow them.
+entities.towerviewer.attributes.description.onlyX=Whether the watchtower can only move horizontally. If the watchtower has nodes, it will still follow them.
 
 # Wall Booster
 entities.wallBooster.placements.name.booster_left=Wall Booster (Left)

@@ -11,7 +11,8 @@ watchtower.placements = {
     alternativeName = {"lookout", "binoculars"},
     data = {
         summit = false,
-        onlyY = false
+        onlyY = false,
+        onlyX = false
     }
 }
 
