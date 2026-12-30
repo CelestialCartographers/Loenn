@@ -1535,4 +1535,8 @@ function tool.unselect()
     tool.setSelectionPreviews({})
 end
 
+function tool.editorRoomChanged(room)
+    selectionUtils.updateSelectionRectangles(room, selectionTargets)
+end
+
 return tool

@@ -195,6 +195,11 @@ function tiles.getSelectionFromRectangle(room, layer, rectangle)
 
         selection.item.x = selection.x
         selection.item.y = selection.y
+
+        selection.item.roomX = room.x
+        selection.item.roomY = room.y
+        selection.item.roomWidth = room.width
+        selection.item.roomHeight = room.height
     end
 
     return selection
