@@ -1542,6 +1542,7 @@ function tool.unselect()
 end
 
 function tool.editorRoomChanged(room)
+    tiles.selectionsChanged(selectionTargets)
     selectionUtils.updateSelectionRectangles(room, selectionTargets)
 end
 
