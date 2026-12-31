@@ -858,6 +858,12 @@ local function rebuildSelectionFromItem(room, item)
 
     if tiles.tileLayers[layer] then
         rectangle, item = tiles.rebuildSelection(room, item)
+
+        item.roomX = room.x
+        item.roomY = room.y
+
+        item.roomWidth = room.width
+        item.roomHeight = room.height
     end
 
     rectangle.layer = layer

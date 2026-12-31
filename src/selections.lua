@@ -79,8 +79,8 @@ function selectionUtils.updateSelectionRectangles(room, selections)
     for _, selection in ipairs(selections) do
         local layer = selection.layer
         local item = selection.item
-        local node = selection.node
-        local tileSelection = layer == "tilesFg" or layer == "tilesBg"
+        local node = selection.node or 0
+        local tileSelection = tiles.tileLayers[layer]
 
         if not seenItemsSelections[item] then
             seenItemsSelections[item] = selectionUtils.getSelectionsForItem(room, layer, item)
