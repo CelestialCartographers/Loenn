@@ -11,6 +11,11 @@ local usingMacOS = love.system.getOS() == "OS X"
 
 function inputHandler.getMouseDrag(x, y, button)
     local from = mouseButtonsPressed[button]
+
+    if not from then
+        return x, y, 0, 0, false
+    end
+
     local startX, startY = from[1], from[2]
     local dx, dy = x - startX, y - startY
     local consideredDrag = math.abs(dx) >= dragTreshold and math.abs(dy) >= dragTreshold
@@ -20,6 +25,11 @@ end
 
 function inputHandler.getMouseDragDelta(x, y, button, istouch)
     local from = mouseButtonsPressed[button]
+
+    if not from then
+        return x, y, 0, 0, button, istouch
+    end
+
     local prevX, prevY = from[3], from[4]
     local dx, dy = x - prevX, y - prevY
 
