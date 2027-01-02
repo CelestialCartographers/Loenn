@@ -11,6 +11,7 @@ local colors = require("consts.colors")
 local snapshotUtils = require("snapshot_utils")
 local history = require("history")
 local keyboardHelper = require("utils.keyboard")
+local sceneHandler = require("scene_handler")
 
 local roomStruct = require("structs.room")
 local fillerStruct = require("structs.filler")
@@ -284,6 +285,8 @@ function roomResizer.mousemoved(x, y, dx, dy, istouch)
                     -- TODO - Improve this, very expensive update
                     celesteRender.invalidateRoomCache(item)
                     celesteRender.forceRoomBatchRender(item, loadedState)
+
+                    sceneHandler.sendEvent("editorRoomChanged", item)
                 end
             end
 

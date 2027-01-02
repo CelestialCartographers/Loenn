@@ -79,7 +79,8 @@ function selectionUtils.updateSelectionRectangles(room, selections)
     for _, selection in ipairs(selections) do
         local layer = selection.layer
         local item = selection.item
-        local node = selection.node
+        local node = selection.node or 0
+        local tileSelection = tiles.tileLayers[layer]
 
         if not seenItemsSelections[item] then
             seenItemsSelections[item] = selectionUtils.getSelectionsForItem(room, layer, item)
@@ -89,7 +90,38 @@ function selectionUtils.updateSelectionRectangles(room, selections)
         local itemSelections = seenItemsSelections[item]
         local targetSelection = itemSelections[node + 1]
 
-        if targetSelection then
+        if tileSelection then
+            local roomX, roomY = room.x, room.y
+            local oldRoomX, oldRoomY = item.roomX, item.roomY
+
+            local deltaX = roomX - oldRoomX
+            local deltaY = roomY - oldRoomY
+
+            local roomWidth, roomHeight = room.width, room.height
+            local oldRoomWidth, oldRoomHeight = item.roomWidth, item.roomHeight
+
+            local deltaWidth = roomWidth - oldRoomWidth
+            local deltaHeight = roomHeight - oldRoomHeight
+
+            if deltaWidth ~= 0 or deltaHeight ~= 0 then
+                if deltaX < 0 or (deltaX > 0 and deltaWidth < 0) then
+                    selection.x += deltaWidth
+                    item.x += deltaWidth
+                end
+
+                if deltaY < 0 or (deltaY > 0 and deltaHeight < 0) then
+                    selection.y += deltaHeight
+                    item.y += deltaHeight
+                end
+            end
+
+            item.roomX = roomX
+            item.roomY = roomY
+
+            item.roomWidth = roomWidth
+            item.roomHeight = roomHeight
+
+        elseif targetSelection then
             selection.x = targetSelection.x
             selection.y = targetSelection.y
 
