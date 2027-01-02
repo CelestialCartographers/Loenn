@@ -50,7 +50,7 @@ local defaultHotkeys = {
     roomDelete = "alt + delete",
 
     -- Debug
-    debugReloadEntities = "f5",
+    debugReloadCommonPlugins = "f5",
     debugRedrawMap = "f6",
     debugReloadTools = "f7",
     debugReloadEverything = "ctrl + f5",

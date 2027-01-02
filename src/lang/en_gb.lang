@@ -1977,7 +1977,7 @@ settings.hotkeys.description.roomResizeRightShrink=Reduce the size of the curren
 
 # Hotkeys - Debug
 settings.hotkeys.attribute.debugMode=Debug Mode
-settings.hotkeys.attribute.debugReloadEntities=Reload Entities
+settings.hotkeys.attribute.debugReloadEntities=Reload Common Plugins
 settings.hotkeys.attribute.debugRedrawMap=Refresh Map View
 settings.hotkeys.attribute.debugReloadTools=Reload Tools
 settings.hotkeys.attribute.debugReloadEverything=Reload Everything
@@ -1987,7 +1987,7 @@ settings.hotkeys.description.debugMode=Activate LÖVE Debug Mode.
 settings.hotkeys.description.debugReloadEverything=Reload everything from plugins.
 settings.hotkeys.description.debugRedrawMap=Redraw the map view.
 settings.hotkeys.description.debugReloadTools=Reload Tools from plugins.
-settings.hotkeys.description.debugReloadEntities=Reload all entities and triggers from plugins.
+settings.hotkeys.description.debugReloadEntities=Reload all entities, triggers, and effects from plugins.
 settings.hotkeys.description.debugReloadLuaInstance=Restart the editor.
 
 # Graphics

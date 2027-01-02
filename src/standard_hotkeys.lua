@@ -49,7 +49,7 @@ function hotkeys.addStandardHotkeys(hotkeyHandler)
     -- Debug hotkeys
     hotkeyHandler.addHotkey("global", configs.hotkeys.debugReloadEverything, debugUtils.reloadEverything)
     hotkeyHandler.addHotkey("global", configs.hotkeys.debugReloadLuaInstance, debugUtils.restartLuaInstance)
-    hotkeyHandler.addHotkey("global", configs.hotkeys.debugReloadEntities, debugUtils.reloadEntities)
+    hotkeyHandler.addHotkey("global", configs.hotkeys.debugReloadCommonPlugins, debugUtils.reloadCommonPlugins)
     hotkeyHandler.addHotkey("global", configs.hotkeys.debugReloadTools, debugUtils.reloadTools)
     hotkeyHandler.addHotkey("global", configs.hotkeys.debugRedrawMap, debugUtils.redrawMap)
     hotkeyHandler.addHotkey("global", configs.hotkeys.debugMode, debugUtils.debug)
@@ -63,4 +63,3 @@ function hotkeys.addStandardHotkeys(hotkeyHandler)
 end
 
 return hotkeys
-

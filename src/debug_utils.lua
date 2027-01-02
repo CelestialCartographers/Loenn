@@ -56,6 +56,12 @@ function debugUtils.reloadTriggers()
     triggers.loadExternalTriggers()
 end
 
+function debugUtils.reloadCommonPlugins()
+    debugUtils.reloadEntities()
+    debugUtils.reloadTriggers()
+    debugUtils.reloadEffects()
+end
+
 function debugUtils.reloadEffects()
     logging.info("Reloading effects")
 
