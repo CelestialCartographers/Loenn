@@ -63,6 +63,7 @@ Lönn supports a couple of keybinds and special mouse functionality, with more t
  - Ctrl + T: New room
  - Ctrl + Shift + T: Configure current room
  - Alt + Arrow keys: Move room (step size 8)
+ - Ctrl + Alt + Arrow keys: Move room (step size 1)
  - Alt + Delete: Delete room
  - Ctrl + Z: Undo action
  - Ctrl + Shift + Z: Redo action
@@ -72,6 +73,7 @@ Lönn supports a couple of keybinds and special mouse functionality, with more t
  - Double middle click: Zoom to map extents
  - F11: Toggle fullscreen
  - Arrow keys: Navigate lists
+ - Holding Ctrl during an action that asks for confirmation: Skip confirmation prompt
 
  #### Tools
 
@@ -81,6 +83,15 @@ Lönn supports a couple of keybinds and special mouse functionality, with more t
  - Double Left click layer or group: Toggle visibility
  - Right click layer or group: Add, rename, or delete groups
  - Left click visibility icon on layer or group: Toggle visibility
+ - Number key 1: Switch to Room tool
+ - Number key 2: Switch to Placement tool
+ - Number key 3: Switch to Selection tool
+ - Number key 4: Switch to Brush tool
+ - Number key 5: Switch to Rectangle tool
+ - Number key 6: Switch to Bucket tool
+ - Number key 7: Switch to Line tool
+ - Number key 8: Switch to Circle tool
+ - Number key 9: Switch to Ellipse tool
 
  #### Placements
 
@@ -141,6 +152,21 @@ Lönn supports a couple of keybinds and special mouse functionality, with more t
  - Ctrl + Shift + F5: Restart Lönn
 
 If you have any question, [**ask us in `#map_making` on Discord**][discord-map-making] so we may add it to this README file. Thanks for being interested in making maps for Celeste!
+
+---
+
+### Running from a terminal
+
+```
+  $ Lönn [OPTION...] [FILE]
+```
+
+If Lönn is launched from a terminal, a `FILE` argument may be provided to open a specific map. Lönn further supports various options:
+
+ - `--portable` - Run Lönn in portable mode and set the storage directory where Lönn stores its settings and cache to the current directory. Incompatible with the `--storage-directory` option.
+ - `--storage-directory=DIR` - Set the storage directory where Lönn stores its settings and cache to `DIR`. Incompatible with the `--portable` option.
+ - `--no-mods` - Launch Lönn without loading any external plugins or textures.
+ - `--load-mod=MOD[,MOD2...]` - Forces loading plugins and textures from the specified mod file or files, even when the mod is otherwise blacklisted or if `--no-mods` is used.
 
 ## Some pictures
 
